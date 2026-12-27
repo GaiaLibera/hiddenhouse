@@ -1,0 +1,425 @@
+@font-face {
+  font-family: "Utara";
+  src: url("fonts/Utara-Light.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Utara";
+  src: url("fonts/Utara-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --gap: 10px;
+  --sidebar-w: 220px;
+  --card-title-size: clamp(2rem, 3.6vw, 3.8rem);
+  --card-text-size: clamp(0.88rem, 1.2vw, 1.2rem);
+
+  /* Riduce leggermente l'altezza dei moduli verticali (es. 0.92 = -8%) */
+  --v-scale: 0.92;
+
+  --font-utara: "Utara", "Helvetica Neue", Arial, sans-serif;
+  --font-helvetica: "Helvetica Neue", Arial, sans-serif;
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-helvetica);
+}
+
+/* Layout shell */
+.hh-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.hh-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 16px 20px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+  background: var(--white);
+}
+
+.hh-logo {
+  position: relative;
+  display: inline-flex;
+  width: 52px;
+  height: 52px;
+  text-decoration: none;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.hh-logo__static,
+.hh-logo__anim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  transition: none;
+}
+
+.hh-logo__static {
+  opacity: 1;
+  visibility: visible;
+  filter: brightness(0) saturate(100%);
+}
+
+.hh-logo__anim {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hh-logo:hover .hh-logo__static,
+.hh-logo:focus-visible .hh-logo__static {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hh-logo:hover .hh-logo__anim,
+.hh-logo:focus-visible .hh-logo__anim {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hh-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 0;
+}
+
+.hh-nav__btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--black);
+  font-family: var(--font-helvetica);
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.hh-nav__btn--utara {
+  font-family: var(--font-utara);
+  font-weight: 500;
+}
+
+.hh-nav__btn:hover,
+.hh-nav__btn:focus-visible {
+  background: transparent;
+  outline: none;
+}
+
+.hh-plus {
+  font-family: var(--font-helvetica);
+  font-weight: 400;
+}
+
+.hh-lang {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-family: var(--font-helvetica);
+}
+
+.hh-lang button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.hh-lang .is-active {
+  color: var(--black);
+  font-weight: 600;
+}
+
+/* AREA PRINCIPALE */
+.hh-main {
+  padding: 0 var(--gap) var(--gap) 0;
+}
+
+/* HERO: griglia 3x3 a moduli 2x1 e 1x2 allineata a filo (gap compensato) */
+.hh-hero {
+  --col-w: calc((100vw - var(--sidebar-w) - var(--gap) * 3) / 3);
+  --row-h: calc(var(--col-w) * var(--v-scale));
+
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: var(--row-h) var(--row-h) var(--row-h);
+}
+
+/* Orizzontali 2x1: larghezza 2 colonne + 1 gap, altezza 1 riga */
+.hh-card--h2x1 {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+  height: var(--row-h);
+}
+
+.hh-card--h2x1-bottom {
+  grid-column: 2 / 4;
+  grid-row: 3 / 4;
+  height: var(--row-h);
+}
+
+/* Verticali 1x2: altezza 2 righe + 1 gap, accorciata da --v-scale */
+.hh-card--v1x2-right {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+  height: calc(var(--row-h) * 2 + var(--gap));
+}
+
+.hh-card--v1x2-left {
+  grid-column: 1 / 2;
+  grid-row: 2 / 4;
+  height: calc(var(--row-h) * 2 + var(--gap));
+}
+
+/* Buco centrale */
+.hh-hole {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+  height: var(--row-h);
+  background: var(--white);
+}
+
+/* Card base nera */
+.hh-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  transition: transform 0.85s var(--ease-arch), clip-path 0.85s var(--ease-arch);
+}
+
+.hh-card__media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+.hh-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Padding ridotto: testi vicini al bordo */
+.hh-card__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 5px;
+  opacity: 0;
+  visibility: hidden;
+  transform: none;
+  transition: none;
+}
+
+.hh-card__title {
+  margin: 0;
+  font-family: var(--font-utara);
+  font-weight: 400;
+  font-size: var(--card-title-size);
+  line-height: 1.02;
+  color: var(--white);
+}
+
+.hh-card__text {
+  margin: 0;
+  font-family: var(--font-helvetica);
+  font-weight: 400;
+  font-size: var(--card-text-size);
+  line-height: 1.32;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 44ch;
+}
+
+/* Hover istantaneo sui 3 riquadri con immagine: sparisce l'immagine, restano sfondo nero e testi */
+.hh-card:not(.hh-card--static):hover .hh-card__media,
+.hh-card:not(.hh-card--static):focus-within .hh-card__media {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.hh-card:not(.hh-card--static):hover .hh-card__content,
+.hh-card:not(.hh-card--static):focus-within .hh-card__content {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+
+/* 4° riquadro nero: nessun hover, logo esteso in alto a sinistra */
+.hh-card--static {
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.hh-card__wordmark {
+  display: block;
+  width: min(74%, 440px);
+  height: auto;
+  object-fit: contain;
+  object-position: left top;
+}
+
+/* Fase di loading direzionale */
+body.is-loading .hh-card__media,
+body.is-loading .hh-card__wordmark {
+  opacity: 0;
+}
+
+body.is-loading .hh-card[data-reveal="horizontal"] {
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-24px);
+  transition: none;
+}
+
+body.is-loading .hh-card[data-reveal="vertical"] {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(24px);
+  transition: none;
+}
+
+body.is-loaded .hh-card {
+  clip-path: inset(0 0 0 0);
+  transform: translate(0, 0);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+body.is-loaded .hh-card__media,
+body.is-loaded .hh-card__wordmark {
+  opacity: 1;
+  transition: opacity 0.55s var(--ease-arch) 0.25s;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hh-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .hh-sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 14px;
+  }
+
+  .hh-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hh-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hh-nav__btn {
+    font-size: 1.05rem;
+  }
+
+  .hh-lang {
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  .hh-main {
+    padding: 0 var(--gap) var(--gap);
+  }
+
+  .hh-hero {
+    --col-w: calc(100vw - var(--gap) * 2);
+    --row-h: auto;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .hh-card--h2x1,
+  .hh-card--v1x2-right,
+  .hh-card--v1x2-left,
+  .hh-card--h2x1-bottom {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .hh-hole {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-card,
+  .hh-card__media,
+  .hh-card__content,
+  .hh-logo__static,
+  .hh-logo__anim {
+    transition: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+}

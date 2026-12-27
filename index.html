@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hidden House — Carpet Edition</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="bento.css" />
+</head>
+<body class="is-loading">
+  <div class="hh-shell">
+    <!-- SIDEBAR -->
+    <aside class="hh-sidebar" aria-label="Navigazione principale">
+      <a class="hh-logo" href="#top" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+        <img class="hh-logo__anim" src="img/loghi/Logoanimation.mp4" alt="" aria-hidden="true" />
+      </a>
+
+      <nav class="hh-nav">
+        <button class="hh-nav__btn hh-nav__btn--utara" type="button">
+          <span>About</span><span class="hh-plus">+</span>
+        </button>
+        <button class="hh-nav__btn hh-nav__btn--utara" type="button">
+          <span>Hidden House</span><span class="hh-plus">+</span>
+        </button>
+        <button class="hh-nav__btn hh-nav__btn--utara" type="button">
+          <span>Meet</span><span class="hh-plus">+</span>
+        </button>
+      </nav>
+
+      <div class="hh-lang" aria-label="Seleziona lingua">
+        <button class="is-active" type="button">IT</button>
+        <button type="button">EN</button>
+      </div>
+    </aside>
+
+    <!-- HERO BENTO: griglia a 3 colonne con moduli 2x1 e 1x2 -->
+    <main id="top" class="hh-main">
+      <section class="hh-hero" aria-label="In evidenza">
+        <!-- 1. Riga 1: 2x1 orizzontale (col 1-2 / row 1) -->
+        <article
+          class="hh-card hh-card--h2x1"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.05s;"
+        >
+          <div class="hh-card__media">
+            <img
+              src="https://picsum.photos/seed/hh-meet/1200/600"
+              alt="Visita guidata e incontro in residenza — Meet the House"
+            />
+          </div>
+          <div class="hh-card__content">
+            <h2 class="hh-card__title">Meet the House</h2>
+            <p class="hh-card__text">
+              Appuntamenti in villa su iscrizione con architetti, designer e storici
+              per abitare le architetture nascoste.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. Colonna 3, righe 1-2: 1x2 verticale -->
+        <article
+          class="hh-card hh-card--v1x2-right"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.15s;"
+        >
+          <div class="hh-card__media">
+            <img
+              src="https://picsum.photos/seed/hh-carpet/600/1200"
+              alt="Interno con tappeto e arredi d'epoca — Carpet Edition"
+            />
+          </div>
+          <div class="hh-card__content">
+            <h2 class="hh-card__title">Carpet Edition</h2>
+            <p class="hh-card__text">
+              Artigianalità, design e cultura del progetto per creare uno spazio nello spazio.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Colonna 1, righe 2-3: 1x2 verticale -->
+        <article
+          class="hh-card hh-card--v1x2-left"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.24s;"
+        >
+          <div class="hh-card__media">
+            <img
+              src="https://picsum.photos/seed/hh-villa/600/1200"
+              alt="Dettaglio architettonico con tappeto Roquebrune — Villa Bloc"
+            />
+          </div>
+          <div class="hh-card__content">
+            <h2 class="hh-card__title">Villa Bloc</h2>
+            <p class="hh-card__text">
+              Vittoriano Viganò per André Bloc a San Felice del Benaco (1958).
+            </p>
+          </div>
+        </article>
+
+        <!-- Buco centrale: col 2 / row 2 -->
+        <div class="hh-hole" aria-hidden="true"></div>
+
+        <!-- 4. Riga 3: 2x1 orizzontale (col 2-3 / row 3) — statico, logo esteso in alto a sinistra -->
+        <article
+          class="hh-card hh-card--h2x1-bottom hh-card--static"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.34s;"
+        >
+          <img
+            class="hh-card__wordmark"
+            src="img/loghi/logoesteso.svg"
+            alt="Hidden House"
+          />
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.addEventListener("load", () => {
+      requestAnimationFrame(() => {
+        document.body.classList.remove("is-loading");
+        document.body.classList.add("is-loaded");
+      });
+    });
+  </script>
+</body>
+</html>
