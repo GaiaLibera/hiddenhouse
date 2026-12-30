@@ -16,23 +16,72 @@
 </head>
 <body class="is-loading">
   <div class="hh-shell">
-    <!-- SIDEBAR -->
-    <aside class="hh-sidebar" aria-label="Navigazione principale">
+    <!-- Topbar visibile solo su mobile -->
+    <header class="hh-mobilebar" aria-label="Barra mobile">
+      <a class="hh-logo hh-logo--sm" href="#top" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+        <img class="hh-logo__anim" src="img/loghi/logo-anim.webp" alt="" aria-hidden="true" />
+      </a>
+      <button
+        class="hh-burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hh-sidebar"
+        aria-label="Apri menu"
+      >
+        <span class="hh-burger__label">menu</span>
+        <span class="hh-plus" aria-hidden="true">+</span>
+      </button>
+    </header>
+
+    <div class="hh-backdrop" hidden></div>
+
+    <!-- SIDEBAR (Desktop: sticky | Mobile: off-canvas bento reveal) -->
+    <aside id="hh-sidebar" class="hh-sidebar" aria-label="Navigazione principale">
       <a class="hh-logo" href="#top" aria-label="Hidden House">
         <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
         <img class="hh-logo__anim" src="img/loghi/Logoanimation.mp4" alt="" aria-hidden="true" />
       </a>
 
-      <nav class="hh-nav">
-        <button class="hh-nav__btn hh-nav__btn--utara" type="button">
-          <span>About</span><span class="hh-plus">+</span>
-        </button>
-        <button class="hh-nav__btn hh-nav__btn--utara" type="button">
-          <span>Hidden House</span><span class="hh-plus">+</span>
-        </button>
-        <button class="hh-nav__btn hh-nav__btn--utara" type="button">
-          <span>Meet</span><span class="hh-plus">+</span>
-        </button>
+      <nav class="hh-nav" aria-label="Menu principale">
+        <!-- Voce 1: About + -->
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-about"
+          >
+            <span>About</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-about" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="hidden-house.html">Hidden House</a>
+            <a class="hh-submenu__link" href="carpet-edition.html">Carpet edition</a>
+          </div>
+        </div>
+
+        <!-- Voce 2: Hidden house + -->
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-hidden-house"
+          >
+            <span>Hidden house</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-hidden-house" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="esplora.html">Esplora</a>
+            <a class="hh-submenu__link" href="itinerari.html">Itinerari</a>
+          </div>
+        </div>
+
+        <!-- Voce 3: Meet the house (senza +) -->
+        <a class="hh-nav__btn hh-nav__btn--link" href="meet-the-house.html">
+          <span>Meet the house</span>
+        </a>
       </nav>
 
       <div class="hh-lang" aria-label="Seleziona lingua">
@@ -124,13 +173,6 @@
     </main>
   </div>
 
-  <script>
-    window.addEventListener("load", () => {
-      requestAnimationFrame(() => {
-        document.body.classList.remove("is-loading");
-        document.body.classList.add("is-loaded");
-      });
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
