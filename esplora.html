@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Esplora — Hidden House</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Leaflet CSS per la mappa interattiva -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="bento.css" />
+</head>
+<body class="is-loading">
+  <div class="hh-shell">
+    <!-- Topbar visibile solo su mobile -->
+    <header class="hh-mobilebar" aria-label="Barra mobile">
+      <a class="hh-logo hh-logo--sm" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+      </a>
+      <button
+        class="hh-burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hh-sidebar"
+        aria-label="Apri menu"
+      >
+        <span class="hh-burger__label">menu</span>
+        <span class="hh-plus" aria-hidden="true">+</span>
+      </button>
+    </header>
+
+    <div class="hh-backdrop" hidden></div>
+
+    <!-- SIDEBAR -->
+    <aside id="hh-sidebar" class="hh-sidebar" aria-label="Navigazione principale">
+      <a class="hh-logo" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+        <img class="hh-logo__anim" src="img/loghi/Logoanimation.mp4" alt="" aria-hidden="true" />
+      </a>
+
+      <nav class="hh-nav" aria-label="Menu principale">
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-about"
+          >
+            <span>About</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-about" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="hidden-house.html">Hidden House</a>
+            <a class="hh-submenu__link" href="carpet-edition.html">Carpet edition</a>
+          </div>
+        </div>
+
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-hidden-house"
+          >
+            <span>Hidden House</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-hidden-house" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="esplora.html">Esplora</a>
+            <a class="hh-submenu__link" href="itinerari.html">Itinerari</a>
+          </div>
+        </div>
+
+        <a class="hh-nav__btn hh-nav__btn--link" href="meet-the-house.html">
+          <span>Meet</span>
+          <span class="hh-plus" aria-hidden="true">+</span>
+        </a>
+      </nav>
+
+      <div class="hh-lang" aria-label="Seleziona lingua">
+        <button class="is-active" type="button">IT</button>
+        <button type="button">EN</button>
+      </div>
+    </aside>
+
+    <!-- CONTENUTO PRINCIPALE: MAPPA -->
+    <main class="hh-main hh-explore-layout">
+      <!-- Barra superiore -->
+      <header class="hh-explore__bar hh-explore__bar--top">
+        <h1 class="hh-explore__title">Esplora la nostra selezione</h1>
+      </header>
+
+      <!-- Contenitore mappa interattiva -->
+      <div class="hh-explore__map-wrap">
+        <div id="hh-map" aria-label="Mappa interattiva delle Hidden House"></div>
+      </div>
+
+      
+    </main>
+  </div>
+
+  <!-- Script principale del sito -->
+  <script src="script.js"></script>
+
+  <!-- Leaflet JS -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    crossorigin=""
+  ></script>
+
+  <script>
+    (function () {
+      const mapEl = document.getElementById("hh-map");
+      if (!mapEl) return;
+
+      // Inizializzazione mappa centrata sull'area Garda / Brescia / Verona
+      const map = L.map("hh-map", {
+        center: [45.54, 10.62],
+        zoom: 10,
+        minZoom: 8,
+        maxZoom: 16,
+        zoomControl: false,
+      });
+
+      // Controlli zoom posizionati in basso a destra
+      L.control.zoom({ position: "bottomright" }).addTo(map);
+
+      // Mappa OpenStreetMap (poi resa chiara/minimal dal filtro CSS)
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap contributors",
+        maxZoom: 19,
+      }).addTo(map);
+
+      // Icona segnaposto nera a spillo (come nel mockup)
+      const pinIcon = L.divIcon({
+        className: "hh-pin",
+        html: '<span class="hh-pin__head"></span><span class="hh-pin__stem"></span>',
+        iconSize: [14, 28],
+        iconAnchor: [7, 28],
+        popupAnchor: [0, -26],
+      });
+
+      // Elenco case (con immagine di anteprima e coordinate reali)
+      const houses = [
+        {
+          name: "Villa Bloc",
+          architect: "di Vittorio Viganò",
+          location: "San Felice del Benaco (BS)",
+          img: "img/villabloc/copertina.webp",
+          url: "villabloc.html",
+          coords: [45.5955, 10.5625],
+        },
+        {
+          name: "Casa Ottolenghi",
+          architect: "di Carlo Scarpa",
+          location: "Bardolino (VR)",
+          img: "img/ottolenghi/hero.jpg",
+          url: "casa-ottolenghi.html",
+          coords: [45.5522, 10.7285],
+        },
+        {
+          name: "Villa Atelier",
+          architect: "di Maurizio Betta",
+          location: "Polpenazze del Garda (BS)",
+          img: "img/villa-atelier/.jpg",
+          url: "villa-atelier.html",
+          coords: [45.5458, 10.5065],
+        },
+        {
+          name: "Villa Caffetto",
+          architect: "di Fausto Bontempi",
+          location: "Calcinato (BS)",
+          img: "img/caffetto/hero.jpg",
+          url: "villa-caffetto.html",
+          coords: [45.4586, 10.4152],
+        },
+        {
+          name: "Villa Girasole",
+          architect: "di E. Fagiuoli e A. Invernizzi",
+          location: "Marcellise (VR)",
+          img: "img/girasole/hero.jpg",
+          url: "villa-girasole.html",
+          coords: [45.4519, 11.0968],
+        },
+      ];
+
+      const bounds = [];
+
+      houses.forEach((house) => {
+        const marker = L.marker(house.coords, { icon: pinIcon }).addTo(map);
+        bounds.push(house.coords);
+
+        const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${house.coords[0]},${house.coords[1]}`;
+
+        const popupHtml = `
+  <div class="hh-map-popup">
+    <img class="hh-map-popup__bg" src="${house.img}" alt="${house.name}" loading="lazy" />
+    <div class="hh-map-popup__scrim" aria-hidden="true"></div>
+    <div class="hh-map-popup__content">
+      <div class="hh-map-popup__head">
+        <h3 class="hh-map-popup__title">${house.name}</h3>
+        <p class="hh-map-popup__arch">${house.architect}</p>
+        <div class="hh-map-popup__meta">${house.location}</div>
+      </div>
+      <div class="hh-map-popup__actions">
+        <a class="hh-map-popup__btn" href="${house.url}">Scopri</a>
+        <a class="hh-map-popup__btn" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Vai</a>
+      </div>
+    </div>
+  </div>
+`;
+
+marker.bindPopup(popupHtml, {
+  closeButton: false,
+  autoPan: true,
+  maxWidth: 260,
+  minWidth: 248,
+  offset: [0, -4],
+});
+
+        let closeTimer = null;
+
+        marker.on("mouseover", function () {
+          clearTimeout(closeTimer);
+          this.openPopup();
+          const popupEl = this.getPopup().getElement();
+          if (popupEl) {
+            popupEl.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+            popupEl.addEventListener("mouseleave", () => {
+              closeTimer = setTimeout(() => marker.closePopup(), 220);
+            });
+          }
+        });
+
+        marker.on("mouseout", function () {
+          closeTimer = setTimeout(() => marker.closePopup(), 260);
+        });
+      });
+
+      if (bounds.length > 0) {
+        map.fitBounds(bounds, { padding: [55, 55] });
+      }
+    })();
+  </script>
+
+</body>
+</html>

@@ -1306,3 +1306,354 @@ body.is-loaded .hh-reveal-box {
     width: 100%;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   PAGINA ESPLORA (MAPPA INTERATTIVA)
+   ========================================= */
+.hh-explore-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.hh-explore__bar {
+  flex: 0 0 auto;
+  width: 100%;
+  background: var(--black);
+  color: var(--white);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+.hh-explore__title {
+  margin: 0;
+  font-family: var(--font-helvetica);
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+  line-height: 1.2;
+}
+
+.hh-explore__newsletter {
+  color: var(--white);
+  text-decoration: none;
+  font-family: var(--font-helvetica);
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.25vw, 1.2rem);
+  line-height: 1.2;
+}
+
+.hh-explore__newsletter:hover {
+  text-decoration: underline;
+}
+
+.hh-explore__map-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  background: #f5f5f5;
+}
+
+#hh-map {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Segnaposto nero a spillo come da mockup */
+.hh-pin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.hh-pin__head {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--black);
+  display: block;
+  transition: transform 0.2s var(--ease-arch);
+}
+
+.hh-pin__stem {
+  width: 2px;
+  height: 15px;
+  background: var(--black);
+  display: block;
+}
+
+.hh-pin:hover .hh-pin__head {
+  transform: scale(1.25);
+}
+
+/* =========================================
+   POPUP MAPPA (TOTAL-BLEED + REVEAL LINEARE)
+   ========================================= */
+.leaflet-popup-content-wrapper {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  padding: 0;
+  overflow: hidden;
+}
+
+.leaflet-popup-tip {
+  background: var(--black);
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 248px !important;
+}
+
+.hh-map-popup {
+  position: relative;
+  width: 248px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--black);
+  font-family: var(--font-helvetica);
+  /* Animazione di comparsa lineare coerente con le card */
+  animation: hhPopupReveal 0.38s var(--ease-arch) both;
+}
+
+@keyframes hhPopupReveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.hh-map-popup__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s var(--ease-arch);
+}
+
+.hh-map-popup:hover .hh-map-popup__bg {
+  transform: scale(1.04);
+}
+
+.hh-map-popup__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.25) 40%,
+    rgba(0, 0, 0, 0.88) 78%,
+    rgba(0, 0, 0, 0.96) 100%
+  );
+  pointer-events: none;
+}
+
+.hh-map-popup__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 11px;
+}
+
+.hh-map-popup__head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hh-map-popup__title {
+  margin: 0 !important;
+  font-family: var(--font-utara);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 0.98 !important;
+  color: var(--white);
+}
+
+.hh-map-popup__arch {
+  margin: 0 !important;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.15 !important;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hh-map-popup__meta {
+  margin: 0 !important;
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  line-height: 1.15 !important;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Bottoni stile itinerari: entrambi neutri, si invertono solo all'hover */
+.hh-map-popup__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.hh-map-popup__btn {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--white) !important;
+  text-decoration: none;
+  font-family: var(--font-helvetica);
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hh-map-popup__btn:hover,
+.hh-map-popup__btn:focus-visible {
+  background: var(--white);
+  color: var(--black) !important;
+  border-color: var(--white);
+  outline: none;
+}
+
+/* Stile minimal per i bottoni zoom (+ / -) */
+.leaflet-control-zoom a {
+  border-radius: 0 !important;
+  background: var(--black) !important;
+  color: var(--white) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: #222 !important;
+}
+
+/* Mobile: occupa lo spazio rimanente sotto la mobilebar */
+@media (max-width: 960px) {
+  .hh-explore-layout {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .hh-explore__bar {
+    padding: 10px 14px;
+  }
+}
+
+#hh-map .leaflet-tile-pane {
+  filter: grayscale(100%) brightness(1.18) contrast(0.65);
+  opacity: 0.72;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   FASCIA ITINERARIO FINALE (RIGA NERA + 3 COLONNE A STEP)
+   ========================================= */
+.hh-itinerary-strip {
+  grid-column: 1 / -1;
+  margin-top: var(--gutter, 24px);
+}
+
+.hh-itinerary-strip__heading {
+  margin: 0 0 var(--gutter, 16px);
+  font-family: var(--font-sans, "Inter", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink, #111111);
+}
+
+.hh-itinerary-strip__viewport {
+  overflow: hidden;
+  width: 100%;
+}
+
+.hh-itinerary-strip__track {
+  display: flex;
+  gap: var(--gutter, 16px);
+  align-items: stretch;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.hh-itinerary-strip__track > .hh-card {
+  flex: 0 0 calc((100% - (var(--gutter, 16px) * 2)) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .hh-itinerary-strip__track > .hh-card {
+    flex: 0 0 100%;
+  }
+}

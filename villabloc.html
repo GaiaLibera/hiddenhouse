@@ -86,9 +86,9 @@
       </div>
     </aside>
 
-    <!-- CONTENUTO ARTICOLO: 2 colonne principali + Meet the House affiancato alla riga media -->
+    <!-- CONTENUTO ARTICOLO -->
     <main id="top" class="hh-main hh-article-layout">
-      <!-- Copertina + Titolo: su mobile formano insieme la hero a schermata intera -->
+      <!-- Copertina + Titolo -->
       <div class="hh-article__cover">
         <figure
           class="hh-article__hero hh-reveal-box"
@@ -128,7 +128,7 @@
           </p>
         </section>
 
-        <!-- Riga media: 2 riquadri verticali + Meet the House alla stessa altezza (su mobile va in fondo) -->
+        <!-- Riga media: 2 riquadri verticali + Meet the House -->
         <div class="hh-article__media-row">
           <section class="hh-article__gallery--2col" aria-label="Approfondimenti visivi">
             <figure
@@ -203,7 +203,7 @@
           </p>
         </section>
 
-        <!-- Immagine finale: occupa solo le 2 colonne dell'articolo -->
+        <!-- Immagine finale dell'articolo -->
         <figure
           class="hh-frame hh-frame--wide hh-reveal-box"
           data-reveal="horizontal"
@@ -222,9 +222,183 @@
           </figcaption>
         </figure>
       </div>
+
+      <!-- Sezione finale separata: titoletto + card Perle di Lago + ville in rotazione a step -->
+      <section
+        class="hh-itinerary-strip hh-reveal-box"
+        data-reveal="vertical"
+        data-step-interval="4000"
+        data-step-duration="650"
+        aria-label="Itinerario suggerito"
+      >
+        <h2 class="hh-itinerary-strip__heading">Itinerario suggerito</h2>
+
+        <div class="hh-itinerary-strip__viewport">
+          <div class="hh-itinerary-strip__track">
+            <article
+              class="hh-card hh-card--v1x2-right hh-itinerario-card"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.14s;"
+            >
+              <div class="hh-card__media">
+                <img
+                  src="img/itinerari/perledilago.jpg"
+                  alt="Veduta del Lago di Garda e della costa di Malcesine"
+                />
+              </div>
+              <div class="hh-card__content hh-itinerario__content">
+                <h2 class="hh-card__title hh-itinerario__title">Perle di Lago</h2>
+                <div class="hh-itinerario__overlay">
+                  <p class="hh-card__text">
+                    Un percorso lungo le sponde del Garda tra cemento armato, pietra e acqua: tre architetture che dialogano con il paesaggio trasformando la costa in una galleria a cielo aperto.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="hh-card hh-card--v1x2-left"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.24s;"
+            >
+              <a class="hh-card__link" href="villabloc.html" aria-label="Approfondisci Villa Bloc">
+                <div class="hh-card__media">
+                  <img
+                    src="img/villabloc/villa-bloc-CE.jpg"
+                    alt="Dettaglio architettonico con tappeto Roquebrune — Villa Bloc"
+                  />
+                </div>
+                <div class="hh-card__content">
+                  <h2 class="hh-card__title">Villa Bloc</h2>
+                  <p class="hh-card__text">
+                    Una delle testimonianze più radicali del dialogo tra architettura e
+                    paesaggio: due piastre trapezoidali in cemento armato,
+                    vetrate continue e la scala sospesa verso l'acqua trasformano
+                    un gesto essenziale in una soglia aperta, dove il tempo e
+                    la vegetazione ridefiniscono il confine tra interno e natura.
+                  </p>
+                </div>
+              </a>
+            </article>
+
+            <article
+              class="hh-card hh-card--v1x2-left"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.28s;"
+            >
+              <a class="hh-card__link" href="casa-ottolenghi.html" aria-label="Approfondisci Casa Ottolenghi">
+                <div class="hh-card__media">
+                  <img
+                    src="img/ottolenghi/hero.jpg"
+                    alt="Casa Ottolenghi"
+                  />
+                </div>
+                <div class="hh-card__content">
+                  <h2 class="hh-card__title">Casa Ottolenghi</h2>
+                  <p class="hh-card__text">
+                    Padiglioni essenziali e prospettive misurate tra ulivi e lago, dove il progetto moderno dialoga con la tradizione costruttiva veronese.
+                  </p>
+                </div>
+              </a>
+            </article>
+
+            <article
+              class="hh-card hh-card--v1x2-left"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.32s;"
+            >
+              <a class="hh-card__link" href="villa-atelier.html" aria-label="Approfondisci Villa Atelier">
+                <div class="hh-card__media">
+                  <img
+                    src="img/villa-atelier/hero.jpg"
+                    alt="Villa Atelier"
+                  />
+                </div>
+                <div class="hh-card__content">
+                  <h2 class="hh-card__title">Villa Atelier</h2>
+                  <p class="hh-card__text">
+                    Uno spazio di lavoro e residenza affacciato sul Benaco, costruito intorno alla luce naturale e alla materia grezza.
+                  </p>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
   <script src="script.js"></script>
+  <script>
+    (function () {
+      const strips = document.querySelectorAll(".hh-itinerary-strip");
+
+      strips.forEach((strip) => {
+        const viewport = strip.querySelector(".hh-itinerary-strip__viewport");
+        const track = strip.querySelector(".hh-itinerary-strip__track");
+        if (!viewport || !track) return;
+
+        const cards = Array.from(track.children);
+        if (cards.length <= 3) return;
+
+        const intervalMs = Number(strip.dataset.stepInterval || 4000);
+        const durationMs = Number(strip.dataset.stepDuration || 650);
+
+        let isAnimating = false;
+        let timer = null;
+
+        function getStepOffset() {
+          const first = track.firstElementChild;
+          if (!first) return 0;
+          const style = window.getComputedStyle(track);
+          const gap = parseFloat(style.columnGap || style.gap || "16") || 16;
+          return first.getBoundingClientRect().width + gap;
+        }
+
+        function slideOnce() {
+          if (isAnimating) return;
+          const offset = getStepOffset();
+          if (!offset) return;
+
+          isAnimating = true;
+          track.style.transition = `transform ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+          track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+
+          const onEnd = (event) => {
+            if (event.target !== track || event.propertyName !== "transform") return;
+            track.removeEventListener("transitionend", onEnd);
+
+            track.style.transition = "none";
+            track.appendChild(track.firstElementChild);
+            track.style.transform = "translate3d(0, 0, 0)";
+
+            void track.offsetWidth;
+            isAnimating = false;
+          };
+
+          track.addEventListener("transitionend", onEnd);
+        }
+
+        function start() {
+          stop();
+          timer = window.setInterval(slideOnce, intervalMs);
+        }
+
+        function stop() {
+          if (timer) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) stop();
+          else start();
+        });
+
+        start();
+      });
+    })();
+  </script>
 </body>
 </html>
