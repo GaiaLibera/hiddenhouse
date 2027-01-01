@@ -1133,3 +1133,176 @@ body.is-loaded .hh-reveal-box {
   }
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   PAGINA ITINERARI
+   ========================================= */
+.hh-card--manifesto .hh-card__content--bottom {
+  justify-content: flex-end;
+  padding: 20px 22px;
+}
+
+.hh-itinerari__manifesto {
+  margin: 0;
+  font-family: var(--font-helvetica);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.4vw, 2.45rem);
+  line-height: 1.12;
+  color: var(--white);
+  max-width: 24ch;
+}
+
+.hh-itinerario-card .hh-itinerario__content {
+  justify-content: space-between;
+  padding: 16px;
+}
+
+/* Titolo sempre leggibile sulla foto */
+.hh-itinerario__title {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.hh-itinerario__subtitle {
+  display: inline-block;
+  font-family: var(--font-helvetica);
+  font-weight: 400;
+  font-size: 0.78em;
+  line-height: 1.15;
+}
+
+/* Contenitore descrizione + bottoni a elenco verticale */
+.hh-itinerario__overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+  max-width: none;
+}
+
+.hh-itinerario__overlay .hh-card__text {
+  max-width: 46ch;
+}
+
+.hh-itinerario__houses {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+}
+
+.hh-chip {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  padding: 11px 16px;
+  border: 1px solid var(--white);
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--white);
+  font-family: var(--font-helvetica);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.hh-chip:hover,
+.hh-chip:focus-visible {
+  background: var(--white);
+  color: var(--black);
+  outline: none;
+}
+
+.hh-card--h2x1-bottom .hh-itinerario__houses {
+    width: calc((100% - var(--gap)) / 2);
+  }
+
+/* Desktop: titolo sempre visibile, descrizione + bottoni compaiono all'hover */
+@media (min-width: 961px) {
+  .hh-itinerario-card .hh-card__content {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .hh-itinerario-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.45) 0%,
+      rgba(0, 0, 0, 0.2) 45%,
+      rgba(0, 0, 0, 0.88) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.25s var(--ease-arch);
+  }
+
+  .hh-itinerario-card .hh-itinerario__overlay {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.25s var(--ease-arch), transform 0.25s var(--ease-arch);
+  }
+
+  .hh-itinerario-card:hover::after,
+  .hh-itinerario-card:focus-within::after {
+    opacity: 1;
+  }
+
+  .hh-itinerario-card:hover .hh-itinerario__overlay,
+  .hh-itinerario-card:focus-within .hh-itinerario__overlay {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+/* Mobile: descrizione e bottoni sempre visibili in basso sopra la foto */
+@media (max-width: 960px) {
+  .hh-itinerari__manifesto {
+    font-size: var(--fs-display-mobile);
+  }
+
+  .hh-itinerario-card::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.6) 0%,
+      rgba(0, 0, 0, 0.25) 45%,
+      rgba(0, 0, 0, 0.88) 100%
+    ) !important;
+  }
+
+  .hh-itinerario-card .hh-itinerario__overlay {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .hh-card--h2x1-bottom .hh-itinerario__houses,
+  .hh-itinerario-card .hh-itinerario__houses {
+    width: 100%;
+    max-width: none;
+  }
+
+  .hh-itinerario-card .hh-chip {
+    width: 100%;
+  }
+}

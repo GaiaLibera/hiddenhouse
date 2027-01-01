@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Villa Atelier — Hidden House</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="bento.css" />
+</head>
+<body class="is-loading">
+  <div class="hh-shell">
+    <!-- Topbar visibile solo su mobile -->
+    <header class="hh-mobilebar" aria-label="Barra mobile">
+      <a class="hh-logo hh-logo--sm" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+      </a>
+      <button
+        class="hh-burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hh-sidebar"
+        aria-label="Apri menu"
+      >
+        <span class="hh-burger__label">menu</span>
+        <span class="hh-plus" aria-hidden="true">+</span>
+      </button>
+    </header>
+
+    <div class="hh-backdrop" hidden></div>
+
+    <!-- SIDEBAR -->
+    <aside id="hh-sidebar" class="hh-sidebar" aria-label="Navigazione principale">
+      <a class="hh-logo" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+        <img class="hh-logo__anim" src="img/loghi/Logoanimation.mp4" alt="" aria-hidden="true" />
+      </a>
+
+      <nav class="hh-nav" aria-label="Menu principale">
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-about"
+          >
+            <span>About</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-about" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="hidden-house.html">Hidden House</a>
+            <a class="hh-submenu__link" href="carpet-edition.html">Carpet edition</a>
+          </div>
+        </div>
+
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-hidden-house"
+          >
+            <span>Hidden house</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-hidden-house" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="esplora.html">Esplora</a>
+            <a class="hh-submenu__link" href="itinerari.html">Itinerari</a>
+          </div>
+        </div>
+
+        <a class="hh-nav__btn hh-nav__btn--link" href="meet-the-house.html">
+          <span>Meet the house</span>
+        </a>
+      </nav>
+
+      <div class="hh-lang" aria-label="Seleziona lingua">
+        <button class="is-active" type="button">IT</button>
+        <button type="button">EN</button>
+      </div>
+    </aside>
+
+    <!-- CONTENUTO ARTICOLO -->
+    <main id="top" class="hh-main hh-article-layout">
+      <div class="hh-article__cover">
+        <figure
+          class="hh-article__hero hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.05s;"
+        >
+          <img
+            src="https://www.area-arch.it/wp-content/uploads/2017/06/Piscine-Castiglione-Villa-Atelier-Lago-di-Garda-01.jpg"
+            alt="Villa Atelier di Maurizio Betta a Picedo di Polpenazze del Garda con vista sul lago"
+          />
+        </figure>
+
+        <header
+          class="hh-article__meta-bar hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.12s;"
+        >
+          <div>
+            <h1 class="hh-article__title">Villa Atelier</h1>
+            <p class="hh-article__subtitle">di Maurizio Betta</p>
+          </div>
+          <span class="hh-article__location">Polpenazze del Garda (BS)</span>
+        </header>
+      </div>
+
+      <div class="hh-article__body">
+        <section
+          class="hh-article__prose hh-article__prose--intro hh-reveal-box"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.18s;"
+        >
+          <p>
+            Adagiata su un rilievo di Picedo, nel cuore della Valtenesi, Villa Atelier nasce tra il 1972 e il 1978 come casa-studio e laboratorio progettata da Maurizio Betta. L'opera appartiene alla stagione più radicale del brutalismo gardesano: una massa scultorea in cemento armato a vista che dialoga con la pendenza del colle senza addomesticare la propria natura tecnica.
+          </p>
+          <p>
+            La sua storia è anche una cronaca di resistenza civile. Nel 2007 la villa rischiò la demolizione per far spazio a un condominio; la denuncia pubblica — rilanciata sulle pagine de <em>Il Giornale dell'Architettura</em> — portò al decreto di vincolo statale che ne ha imposto la conservazione.
+          </p>
+        </section>
+
+        <div class="hh-article__media-row">
+          <section class="hh-article__gallery--2col" aria-label="Approfondimenti visivi">
+            <figure
+              class="hh-frame hh-reveal-box"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.26s;"
+            >
+              <div class="hh-frame__bar hh-frame__bar--top">
+                <span>Piastra Nervata e Brise-Soleil</span>
+                <span>Casa Atelier</span>
+              </div>
+              <div class="hh-frame__media">
+                <img
+                  src="https://www.area-arch.it/wp-content/uploads/2017/06/Piscine-Castiglione-Villa-Atelier-Lago-di-Garda-03.jpg"
+                  alt="Dettaglio del calcestruzzo a vista e della piscina sul fronte sud-est"
+                />
+              </div>
+              <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+                <span>by Area Architettura</span>
+                <span>Picedo (BS)</span>
+              </figcaption>
+            </figure>
+
+            <figure
+              class="hh-frame hh-reveal-box"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.32s;"
+            >
+              <div class="hh-frame__bar hh-frame__bar--top">
+                <span>Vasca e Orizzonte</span>
+                <span>Restauro 2015</span>
+              </div>
+              <div class="hh-frame__media">
+                <img
+                  src="https://www.area-arch.it/wp-content/uploads/2017/06/Piscine-Castiglione-Villa-Atelier-Lago-di-Garda-05.jpg"
+                  alt="Specchio d'acqua perimetrale e scorcio verso il Lago di Garda"
+                />
+              </div>
+              <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+                <span>by Area Architettura</span>
+                <span>Archivio 1972-1978</span>
+              </figcaption>
+            </figure>
+          </section>
+
+          <aside
+            class="hh-article__meet hh-reveal-box"
+            data-reveal="vertical"
+            style="--reveal-delay: 0.3s;"
+          >
+            <a class="hh-article__meet-link" href="meet-the-house.html">
+              <div class="hh-article__meet-head">
+                <h2 class="hh-article__meet-title">Meet the house</h2>
+                <time datetime="2026-06-20">20.06.2026</time>
+              </div>
+              <p class="hh-article__meet-text">
+                Un sopralluogo ravvicinato tra le colate monolitiche di Picedo. Dalle coperture a tetto giardino fino alla scala elicoidale in cemento priva di sostegno centrale, l'incontro ripercorre la tutela dell'opera e il dialogo contemporaneo aperto dal restauro del 2015 sul fronte del lago.
+              </p>
+            </a>
+          </aside>
+        </div>
+
+        <section
+          class="hh-article__prose hh-article__prose--body hh-reveal-box"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.38s;"
+        >
+          <p>
+            A fare la differenza è il plasticismo del calcestruzzo: piastre nervate, brise-soleil e tetti giardino liberano la pianta e restituiscono alla vegetazione ciò che il volume sottrae al prato. All'interno, il baricentro visivo è la scala elicoidale monolitica priva di pilastro centrale, un gesto ingegneristico che trasforma la circolazione in scultura.
+          </p>
+          <p>
+            Nel 2015 il cantiere di restauro — ancora guidato da Betta, con la piscina progettata insieme a Marco Ranzetti sul lato sud-est — ha aggiornato il rapporto con l'acqua senza addolcire la grammatura brutalista dell'insieme.
+          </p>
+        </section>
+
+        <figure
+          class="hh-frame hh-frame--wide hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.44s;"
+        >
+          <div class="hh-frame__bar hh-frame__bar--top">
+            <span>Fronte Collina e Lago</span>
+            <span>Via Novaglio 18</span>
+          </div>
+          <div class="hh-frame__media">
+            <img
+              src="https://www.area-arch.it/wp-content/uploads/2017/06/Piscine-Castiglione-Villa-Atelier-Lago-di-Garda-02.jpg"
+              alt="Vista panoramica di Villa Atelier tra ulivi, cemento e Lago di Garda"
+            />
+          </div>
+          <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+            <span>by Area Architettura</span>
+            <span>Censimento Contemporaneo</span>
+          </figcaption>
+        </figure>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

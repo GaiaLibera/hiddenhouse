@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Itinerari — Hidden House</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="bento.css" />
+</head>
+<body class="is-loading">
+  <div class="hh-shell">
+    <!-- Topbar visibile solo su mobile -->
+    <header class="hh-mobilebar" aria-label="Barra mobile">
+      <a class="hh-logo hh-logo--sm" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+      </a>
+      <button
+        class="hh-burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hh-sidebar"
+        aria-label="Apri menu"
+      >
+        <span class="hh-burger__label">menu</span>
+        <span class="hh-plus" aria-hidden="true">+</span>
+      </button>
+    </header>
+
+    <div class="hh-backdrop" hidden></div>
+
+    <!-- SIDEBAR -->
+    <aside id="hh-sidebar" class="hh-sidebar" aria-label="Navigazione principale">
+      <a class="hh-logo" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+        <img class="hh-logo__anim" src="img/loghi/Logoanimation.mp4" alt="" aria-hidden="true" />
+      </a>
+
+      <nav class="hh-nav" aria-label="Menu principale">
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-about"
+          >
+            <span>About</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-about" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="hidden-house.html">Hidden House</a>
+            <a class="hh-submenu__link" href="carpet-edition.html">Carpet edition</a>
+          </div>
+        </div>
+
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-hidden-house"
+          >
+            <span>Hidden House</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-hidden-house" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="esplora.html">Esplora</a>
+            <a class="hh-submenu__link" href="itinerari.html">Itinerari</a>
+          </div>
+        </div>
+
+        <a class="hh-nav__btn hh-nav__btn--link" href="meet-the-house.html">
+          <span>Meet</span>
+          <span class="hh-plus" aria-hidden="true">+</span>
+        </a>
+      </nav>
+
+      <div class="hh-lang" aria-label="Seleziona lingua">
+        <button class="is-active" type="button">IT</button>
+        <button type="button">EN</button>
+      </div>
+    </aside>
+
+    <!-- CONTENUTO PRINCIPALE: BENTO ITINERARI 3x3 -->
+    <main class="hh-main">
+      <section class="hh-hero hh-itinerari-grid" aria-label="Itinerari tematici">
+        <!-- 1. Card nera introduttiva (2x1 in alto a sinistra) -->
+        <article
+          class="hh-card hh-card--h2x1 hh-card--static hh-card--manifesto"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.05s;"
+        >
+          <div class="hh-card__content hh-card__content--bottom">
+            <h1 class="hh-itinerari__manifesto">
+              Gli itinerari tematici trasformano l’esplorazione in un viaggio poetico e culturale
+            </h1>
+          </div>
+        </article>
+
+        <!-- 2. Perle di Lago (1x2 a destra) -->
+        <article
+          class="hh-card hh-card--v1x2-right hh-itinerario-card"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.14s;"
+        >
+          <div class="hh-card__media">
+            <img
+              src="img/itinerari/perledilago.jpg"
+              alt="Veduta del Lago di Garda e della costa di Malcesine"
+            />
+          </div>
+          <div class="hh-card__content hh-itinerario__content">
+            <h2 class="hh-card__title hh-itinerario__title">Perle di Lago</h2>
+            <div class="hh-itinerario__overlay">
+              <p class="hh-card__text">
+                Un percorso lungo le sponde del Garda tra cemento armato, pietra e acqua: tre architetture che dialogano con il paesaggio trasformando la costa in una galleria a cielo aperto.
+              </p>
+              <nav class="hh-itinerario__houses" aria-label="Case dell'itinerario Perle di Lago">
+                <a class="hh-chip" href="villa-bloc.html">Villa Bloc</a>
+                <a class="hh-chip" href="casa-ottolenghi.html">Casa Ottolenghi</a>
+                <a class="hh-chip" href="villa-atelier.html">Villa Atelier</a>
+              </nav>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Umberto Riva: il progettista lento (1x2 in basso a sinistra) -->
+        <article
+          class="hh-card hh-card--v1x2-left hh-itinerario-card"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.22s;"
+        >
+          <div class="hh-card__media">
+            <img
+              src="img/itinerari/umberto-riva.jpg"
+              alt="Ritratto di Umberto Riva"
+            />
+          </div>
+          <div class="hh-card__content hh-itinerario__content">
+            <h2 class="hh-card__title hh-itinerario__title">
+  Umberto Riva:<br />
+  <span class="hh-itinerario__subtitle">il progettista lento</span>
+</h2>
+            <div class="hh-itinerario__overlay">
+              <p class="hh-card__text">
+                Luce, misura e dettagli artigianali: un itinerario dedicato allo sguardo silenzioso di Umberto Riva, dove ogni stanza nasce dall’osservazione paziente della materia.
+              </p>
+              <nav class="hh-itinerario__houses" aria-label="Case dell'itinerario Umberto Riva">
+                <a class="hh-chip" href="casa-fiori.html">Casa Fiori</a>
+                <a class="hh-chip" href="casa-r.html">Casa R</a>
+              </nav>
+            </div>
+          </div>
+        </article>
+
+        <!-- Vuoto centrale (colonna 2, riga 2) -->
+        <div class="hh-hole" aria-hidden="true"></div>
+
+        <!-- 4. Abitare il Cemento (2x1 in basso a destra) -->
+        <article
+          class="hh-card hh-card--h2x1-bottom hh-itinerario-card"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.3s;"
+        >
+          <div class="hh-card__media">
+            <img
+              src="img/itinerari/abitareilcemento.jpg"
+              alt="Dettaglio strutturale in cemento armato a vista"
+            />
+          </div>
+          <div class="hh-card__content hh-itinerario__content">
+            <h2 class="hh-card__title hh-itinerario__title">Abitare il Cemento</h2>
+            <div class="hh-itinerario__overlay">
+              <p class="hh-card__text">
+                Dalle colate brutaliste del secondo Novecento alle sperimentazioni più radicali: ville e atelier che fanno del calcestruzzo a vista un linguaggio poetico e domestico.
+              </p>
+              <nav class="hh-itinerario__houses" aria-label="Case dell'itinerario Abitare il Cemento">
+                <a class="hh-chip" href="villa-bloc.html">Villa Bloc</a>
+                <a class="hh-chip" href="villa-atelier.html">Villa Atelier</a>
+                <a class="hh-chip" href="villa-caffetto.html">Villa Caffetto</a>
+              </nav>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

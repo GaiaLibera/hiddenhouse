@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casa Ottolenghi — Hidden House</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="bento.css" />
+</head>
+<body class="is-loading">
+  <div class="hh-shell">
+    <!-- Topbar visibile solo su mobile -->
+    <header class="hh-mobilebar" aria-label="Barra mobile">
+      <a class="hh-logo hh-logo--sm" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+      </a>
+      <button
+        class="hh-burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hh-sidebar"
+        aria-label="Apri menu"
+      >
+        <span class="hh-burger__label">menu</span>
+        <span class="hh-plus" aria-hidden="true">+</span>
+      </button>
+    </header>
+
+    <div class="hh-backdrop" hidden></div>
+
+    <!-- SIDEBAR -->
+    <aside id="hh-sidebar" class="hh-sidebar" aria-label="Navigazione principale">
+      <a class="hh-logo" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+        <img class="hh-logo__anim" src="img/loghi/Logoanimation.mp4" alt="" aria-hidden="true" />
+      </a>
+
+      <nav class="hh-nav" aria-label="Menu principale">
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-about"
+          >
+            <span>About</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-about" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="hidden-house.html">Hidden House</a>
+            <a class="hh-submenu__link" href="carpet-edition.html">Carpet edition</a>
+          </div>
+        </div>
+
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-hidden-house"
+          >
+            <span>Hidden house</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-hidden-house" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="esplora.html">Esplora</a>
+            <a class="hh-submenu__link" href="itinerari.html">Itinerari</a>
+          </div>
+        </div>
+
+        <a class="hh-nav__btn hh-nav__btn--link" href="meet-the-house.html">
+          <span>Meet the house</span>
+        </a>
+      </nav>
+
+      <div class="hh-lang" aria-label="Seleziona lingua">
+        <button class="is-active" type="button">IT</button>
+        <button type="button">EN</button>
+      </div>
+    </aside>
+
+    <!-- CONTENUTO ARTICOLO -->
+    <main id="top" class="hh-main hh-article-layout">
+      <div class="hh-article__cover">
+        <figure
+          class="hh-article__hero hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.05s;"
+        >
+          <img
+            src="https://atlantearchitetturacontemporanea.cultura.gov.it/wp-content/uploads/2021/03/MIBACT-Casa-Ottolenghi-01.jpg"
+            alt="Casa Ottolenghi di Carlo Scarpa a Bardolino tra verde e vasca d'acqua"
+          />
+        </figure>
+
+        <header
+          class="hh-article__meta-bar hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.12s;"
+        >
+          <div>
+            <h1 class="hh-article__title">Casa Ottolenghi</h1>
+            <p class="hh-article__subtitle">di Carlo Scarpa</p>
+          </div>
+          <span class="hh-article__location">Bardolino (VR)</span>
+        </header>
+      </div>
+
+      <div class="hh-article__body">
+        <section
+          class="hh-article__prose hh-article__prose--intro hh-reveal-box"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.18s;"
+        >
+          <p>
+            Tra il 1974 e il 1979, sulle colline che guardano il Lago di Garda in Strada Scanelli, Carlo Scarpa costruisce uno dei suoi testamenti domestici più sfuggenti: Casa Ottolenghi. L'avvocato Carlo Ottolenghi, su suggerimento di Giuseppe Mazzariol, affida al maestro veneziano una residenza per il figlio Alberto, accettando in partenza l'imprevedibilità di un cantiere che non si lascia mai ridurre a formula.
+          </p>
+          <p>
+            Approvati i piani costruttivi nel giugno 1975, il progetto continua a mutare sotto gli occhi dei muratori. Non esistono planimetrie univoche firmate da Scarpa: la memoria grafica dell'opera si affida ai disegni redatti dopo la sua scomparsa dagli assistenti Giuseppe Tommasi e Luigi Rodighiero, insieme al lavoro strutturale di Carlo Maschietto e Guido Pietropoli.
+          </p>
+        </section>
+
+        <div class="hh-article__media-row">
+          <section class="hh-article__gallery--2col" aria-label="Approfondimenti visivi">
+            <figure
+              class="hh-frame hh-reveal-box"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.26s;"
+            >
+              <div class="hh-frame__bar hh-frame__bar--top">
+                <span>Rocchi e Specchio d'Acqua</span>
+                <span>Casa Ottolenghi</span>
+              </div>
+              <div class="hh-frame__media">
+                <img
+                  src="https://atlantearchitetturacontemporanea.cultura.gov.it/wp-content/uploads/2021/03/MIBACT-Casa-Ottolenghi-02.jpg"
+                  alt="Pilastri a rocchi di pietra e riflessi sulla vasca esterna"
+                />
+              </div>
+              <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+                <span>by MiBACT / Atlante</span>
+                <span>Archivio 1974-1979</span>
+              </figcaption>
+            </figure>
+
+            <figure
+              class="hh-frame hh-reveal-box"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.32s;"
+            >
+              <div class="hh-frame__bar hh-frame__bar--top">
+                <span>Soglie e Intonaco Grezzo</span>
+                <span>Strada Scanelli</span>
+              </div>
+              <div class="hh-frame__media">
+                <img
+                  src="https://atlantearchitetturacontemporanea.cultura.gov.it/wp-content/uploads/2021/03/MIBACT-Casa-Ottolenghi-09.jpg"
+                  alt="Dettaglio dei pilastri cilindrici e delle aperture sul giardino"
+                />
+              </div>
+              <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+                <span>by MiBACT / Atlante</span>
+                <span>Bardolino (VR)</span>
+              </figcaption>
+            </figure>
+          </section>
+
+          <aside
+            class="hh-article__meet hh-reveal-box"
+            data-reveal="vertical"
+            style="--reveal-delay: 0.3s;"
+          >
+            <a class="hh-article__meet-link" href="meet-the-house.html">
+              <div class="hh-article__meet-head">
+                <h2 class="hh-article__meet-title">Meet the house</h2>
+                <time datetime="2026-05-16">16.05.2026</time>
+              </div>
+              <p class="hh-article__meet-text">
+                Un pomeriggio di studio e ascolto tra i muri irregolari di Casa Ottolenghi. Dalle quote sfalsate del soggiorno fino ai margini d'acqua dove la pietra incontra il rampicante, il percorso mette a fuoco il cantiere corale di Carlo Scarpa e dei suoi collaboratori, leggendo la casa come un atlante vivo di materia, soglie e memoria gardesana.
+              </p>
+            </a>
+          </aside>
+        </div>
+
+        <section
+          class="hh-article__prose hh-article__prose--body hh-reveal-box"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.38s;"
+        >
+          <p>
+            Qui l'architettura rinuncia a qualsiasi prospettiva frontale rassicurante. L'irregolarità della pianta nasce dall'ascolto del suolo: il soggiorno si articola su livelli diversi per assecondare la pendenza naturale, mentre i pilastri cilindrici a rocchi di pietra sovrapposti, l'intonaco ruvido e il cemento faccia a vista cuciono insieme volumi autonomi senza mai appiattirli.
+          </p>
+          <p>
+            Il pavimento funziona come un filo conduttore teso tra dislivelli, serramenti in legno e vasche che catturano il cielo. Come scrisse Carlo Ottolenghi, quelle pietre e quei sassi disposti dall'immaginazione di Scarpa restano una poesia sospesa «tra l'azzurro del lago e il verde della collina».
+          </p>
+        </section>
+
+        <figure
+          class="hh-frame hh-frame--wide hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.44s;"
+        >
+          <div class="hh-frame__bar hh-frame__bar--top">
+            <span>Prospetto e Giardino</span>
+            <span>Casa Ottolenghi</span>
+          </div>
+          <div class="hh-frame__media">
+            <img
+              src="https://censimentoarchitetturecontemporanee.cultura.gov.it/img/1/4/1/8/6/14186.jpg"
+              alt="Facciata di Casa Ottolenghi immersa nella vegetazione a Bardolino"
+            />
+          </div>
+          <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+            <span>by Censimento Architetture</span>
+            <span>Archivio Storico</span>
+          </figcaption>
+        </figure>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
