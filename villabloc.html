@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Villa Bloc — Hidden House</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="bento.css" />
+</head>
+<body class="is-loading">
+  <div class="hh-shell">
+    <!-- Topbar visibile solo su mobile -->
+    <header class="hh-mobilebar" aria-label="Barra mobile">
+      <a class="hh-logo hh-logo--sm" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+      </a>
+      <button
+        class="hh-burger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="hh-sidebar"
+        aria-label="Apri menu"
+      >
+        <span class="hh-burger__label">menu</span>
+        <span class="hh-plus" aria-hidden="true">+</span>
+      </button>
+    </header>
+
+    <div class="hh-backdrop" hidden></div>
+
+    <!-- SIDEBAR -->
+    <aside id="hh-sidebar" class="hh-sidebar" aria-label="Navigazione principale">
+      <a class="hh-logo" href="index.html" aria-label="Hidden House">
+        <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
+        <img class="hh-logo__anim" src="img/loghi/Logoanimation.mp4" alt="" aria-hidden="true" />
+      </a>
+
+      <nav class="hh-nav" aria-label="Menu principale">
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-about"
+          >
+            <span>About</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-about" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="hidden-house.html">Hidden House</a>
+            <a class="hh-submenu__link" href="carpet-edition.html">Carpet edition</a>
+          </div>
+        </div>
+
+        <div class="hh-nav__group">
+          <button
+            class="hh-nav__btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="submenu-hidden-house"
+          >
+            <span>Hidden house</span>
+            <span class="hh-plus" aria-hidden="true">+</span>
+          </button>
+          <div id="submenu-hidden-house" class="hh-submenu" hidden>
+            <a class="hh-submenu__link" href="esplora.html">Esplora</a>
+            <a class="hh-submenu__link" href="itinerari.html">Itinerari</a>
+          </div>
+        </div>
+
+        <a class="hh-nav__btn hh-nav__btn--link" href="meet-the-house.html">
+          <span>Meet the house</span>
+        </a>
+      </nav>
+
+      <div class="hh-lang" aria-label="Seleziona lingua">
+        <button class="is-active" type="button">IT</button>
+        <button type="button">EN</button>
+      </div>
+    </aside>
+
+    <!-- CONTENUTO ARTICOLO: 2 colonne principali + Meet the House affiancato alla riga media -->
+    <main id="top" class="hh-main hh-article-layout">
+      <!-- Copertina + Titolo: su mobile formano insieme la hero a schermata intera -->
+      <div class="hh-article__cover">
+        <figure
+          class="hh-article__hero hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.05s;"
+        >
+          <img
+            src="img/villabloc/copertina.webp"
+            alt="Villa Bloc di Vittorio Viganò sul Lago di Garda"
+          />
+        </figure>
+
+        <header
+          class="hh-article__meta-bar hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.12s;"
+        >
+          <div>
+            <h1 class="hh-article__title">Villa Bloc</h1>
+            <p class="hh-article__subtitle">di Vittorio Viganò</p>
+          </div>
+          <span class="hh-article__location">Portese (BS)</span>
+        </header>
+      </div>
+
+      <div class="hh-article__body">
+        <section
+          class="hh-article__prose hh-article__prose--intro hh-reveal-box"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.18s;"
+        >
+          <p>
+            Viganò viene contattato da André Bloc - un ingegnere, artista e fondatore della rivista francese L'Architecture d'Aujourd'hui, alla quale Viganò collabora come critico e corrispondente dall'Italia - nel 1953 per progettare la sua casa di vacanza in Italia. Più che una semplice committenza tra i due nasce un rapporto di rara intensità: influenze reciproche, ispirazioni condivise che plasmano il progetto fino a renderlo più di una qualunque villa privata.
+          </p>
+          <p>
+            André Bloc chiede una casa sul mare o sul lago con accesso diretto all'acqua, da abitare per brevi periodi: uno spazio intimo con camera principale, camera per gli ospiti e atelier per la scultura. La ricerca conduce sulle sponde del Garda, nella Baia del Vento a San Felice del Benaco, su un lotto di circa 12.000 mq con 45 metri di dislivello tra uliveti e vigneti.
+          </p>
+        </section>
+
+        <!-- Riga media: 2 riquadri verticali + Meet the House alla stessa altezza (su mobile va in fondo) -->
+        <div class="hh-article__media-row">
+          <section class="hh-article__gallery--2col" aria-label="Approfondimenti visivi">
+            <figure
+              class="hh-frame hh-reveal-box"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.26s;"
+            >
+              <div class="hh-frame__bar hh-frame__bar--top">
+                <span>Dettaglio Scala</span>
+                <span>Villa Bloc</span>
+              </div>
+              <div class="hh-frame__media">
+                <img src="img/villabloc/scala1.jpg" alt="Interno con tappeto Roquebrune" />
+              </div>
+              <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+                <span>by archive</span>
+                <span>PH: Unknown</span>
+              </figcaption>
+            </figure>
+
+            <figure
+              class="hh-frame hh-reveal-box"
+              data-reveal="vertical"
+              style="--reveal-delay: 0.32s;"
+            >
+              <div class="hh-frame__bar hh-frame__bar--top">
+                <span>RBØ1 - Line up</span>
+                <span>Roquebrune Collection</span>
+              </div>
+              <div class="hh-frame__media">
+                <img src="img/villabloc/villa-bloc-CE.jpg" alt="Dettaglio sospensioni e vista lago" />
+              </div>
+              <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+                <span>by Carpet Edition</span>
+                <span>PH: Omar Sartori</span>
+              </figcaption>
+            </figure>
+          </section>
+
+          <aside
+            class="hh-article__meet hh-reveal-box"
+            data-reveal="vertical"
+            style="--reveal-delay: 0.3s;"
+          >
+            <a class="hh-article__meet-link" href="meet-the-house.html">
+              <div class="hh-article__meet-head">
+                <h2 class="hh-article__meet-title">Meet the house</h2>
+                <time datetime="2025-09-19">19.09.2025</time>
+              </div>
+              <p class="hh-article__meet-text">
+                Per qualche ora le porte di Villa Bloc si aprono alla scoperta. Un incontro intimo per abitare davvero gli spazi di Vittorio Viganò, percorrendo la celebre scala sospesa fino alla terrazza sul lago. Attraverso un itinerario di stazioni narrative e dialoghi con architetti, storici e designer, esploreremo la tensione tra cemento armato e vegetazione, lasciando poi spazio a un tempo libero per osservare la luce, i dettagli costruttivi e il dialogo silenzioso tra architettura e paesaggio.
+              </p>
+            </a>
+          </aside>
+        </div>
+
+        <section
+          class="hh-article__prose hh-article__prose--body hh-reveal-box"
+          data-reveal="vertical"
+          style="--reveal-delay: 0.38s;"
+        >
+          <p>
+            La chiave di lettura della casa risiede nel rapporto con il paesaggio. L'opera, in cemento armato a vista, pare in netto contrasto con il verde eppure esalta il contesto: lo sbalzo reagisce al vuoto, il tetto piano misura il profilo degli alberi, le vetrate smaterializzano il volume e la scala accompagna la discesa verso l'acqua. Non sorprende che la popolazione locale l'abbia ribattezzata "Villa di Vetro".
+            Col passare del tempo i segni d'usura e la vegetazione hanno avvolto cemento e scala, unendo la dimora
+            al promontorio come una presenza stratificata sul ciglio del lago.
+          </p>
+          <p>
+            Dal ciglio del terrazzo superiore prende forma l'elemento più iconico della villa: la scala che giunge
+            fino al pontile. Un'unica grande trave in cemento armato lunga quaranta metri scavalca trentacinque metri
+            di dislivello con cento gradini in lamiera piegati a 90 gradi, trasformando la pedata in parapetto.
+            Un distacco misurato che invita l'abitante a riempire quella soglia con la propria presenza.
+          </p>
+        </section>
+
+        <!-- Immagine finale: occupa solo le 2 colonne dell'articolo -->
+        <figure
+          class="hh-frame hh-frame--wide hh-reveal-box"
+          data-reveal="horizontal"
+          style="--reveal-delay: 0.44s;"
+        >
+          <div class="hh-frame__bar hh-frame__bar--top">
+            <span>Dettaglio Scala</span>
+            <span>Villa Bloc</span>
+          </div>
+          <div class="hh-frame__media">
+            <img src="img/villabloc/scala2.jpg" alt="Dettaglio lampada e tappeto su cemento" />
+          </div>
+          <figcaption class="hh-frame__bar hh-frame__bar--bottom">
+            <span>by archive</span>
+            <span>PH: Unknown</span>
+          </figcaption>
+        </figure>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -20,11 +20,24 @@
   --gap: 10px;
   --sidebar-w: 220px;
   --mobilebar-h: 59px;
-  --card-title-size: clamp(2rem, 3.6vw, 3.8rem);
-  --card-text-size: clamp(0.88rem, 1.2vw, 1.2rem);
 
   /* Riduce leggermente l'altezza dei moduli verticali (es. 0.92 = -8%) */
   --v-scale: 0.92;
+
+  /* Variabile unica per i testi editoriali (homepage + articolo, desktop + mobile) */
+  --fs-copy: clamp(1.04rem, 1.22vw, 1.26rem);
+
+  /* Scale collegate (titoli, didascalie, UI) */
+  --fs-display: clamp(2rem, 3.2vw, 3.4rem);
+  --fs-title-sm: clamp(1.45rem, 1.8vw, 1.9rem);
+  --fs-caption: 0.92rem;
+  --fs-ui: 0.95rem;
+  --lh-body: 1.54;
+
+  /* Titoli mobile */
+  --fs-display-mobile: clamp(2.1rem, 8.2vw, 3rem);
+  --fs-title-sm-mobile: clamp(1.4rem, 5.5vw, 1.85rem);
+  --fs-caption-mobile: 0.98rem;
 
   --font-utara: "Utara", "Helvetica Neue", Arial, sans-serif;
   --font-helvetica: "Helvetica Neue", Arial, sans-serif;
@@ -37,6 +50,10 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 16px;
+}
+
 html,
 body {
   margin: 0;
@@ -44,6 +61,8 @@ body {
   background: var(--white);
   color: var(--black);
   font-family: var(--font-helvetica);
+  font-size: var(--fs-copy);
+  line-height: var(--lh-body);
 }
 
 /* Layout shell */
@@ -53,13 +72,14 @@ body {
   min-height: 100vh;
 }
 
-/* Mobile bar e backdrop nascosti su desktop */
 .hh-mobilebar,
 .hh-backdrop {
   display: none;
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR
+   ========================================= */
 .hh-sidebar {
   position: sticky;
   top: 0;
@@ -123,7 +143,6 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 0;
   font-family: var(--font-utara);
   font-weight: 500;
 }
@@ -144,7 +163,6 @@ body {
   padding: 0;
   margin: 0;
   border: 0;
-  border-radius: 0;
   background: transparent;
   color: var(--black);
   font-family: var(--font-utara);
@@ -154,7 +172,6 @@ body {
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: none;
 }
 
 .hh-nav__btn--utara {
@@ -164,11 +181,9 @@ body {
 
 .hh-nav__btn:hover,
 .hh-nav__btn:focus-visible {
-  background: transparent;
   outline: none;
 }
 
-/* Simbolo + con rotazione di 45° */
 .hh-plus {
   display: inline-block;
   font-family: var(--font-helvetica);
@@ -182,7 +197,6 @@ body {
   transform: rotate(45deg);
 }
 
-/* Sottovoci in Helvetica */
 .hh-submenu {
   display: flex;
   flex-direction: column;
@@ -197,24 +211,18 @@ body {
 .hh-submenu__link {
   font-family: var(--font-helvetica);
   font-weight: 500;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   line-height: 1.25;
   color: var(--black);
   text-decoration: none;
   width: fit-content;
 }
 
-.hh-submenu__link:hover,
-.hh-submenu__link:focus-visible {
-  font-weight: 500;
-  outline: none;
-}
-
 .hh-lang {
   margin-top: auto;
   display: flex;
   gap: 10px;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-family: var(--font-helvetica);
 }
 
@@ -236,7 +244,9 @@ body {
   padding: 0 var(--gap) var(--gap) 0;
 }
 
-/* HERO: griglia 3x3 a moduli 2x1 e 1x2 allineata a filo (gap compensato) */
+/* =========================================
+   HOMEPAGE BENTO (3x3)
+   ========================================= */
 .hh-hero {
   --col-w: calc((100vw - var(--sidebar-w) - var(--gap) * 3) / 3);
   --row-h: calc(var(--col-w) * var(--v-scale));
@@ -247,7 +257,6 @@ body {
   grid-template-rows: var(--row-h) var(--row-h) var(--row-h);
 }
 
-/* Orizzontali 2x1: larghezza 2 colonne + 1 gap, altezza 1 riga */
 .hh-card--h2x1 {
   grid-column: 1 / 3;
   grid-row: 1 / 2;
@@ -260,7 +269,6 @@ body {
   height: var(--row-h);
 }
 
-/* Verticali 1x2: altezza 2 righe + 1 gap, accorciata da --v-scale */
 .hh-card--v1x2-right {
   grid-column: 3 / 4;
   grid-row: 1 / 3;
@@ -273,7 +281,6 @@ body {
   height: calc(var(--row-h) * 2 + var(--gap));
 }
 
-/* Buco centrale */
 .hh-hole {
   grid-column: 2 / 3;
   grid-row: 2 / 3;
@@ -281,7 +288,6 @@ body {
   background: var(--white);
 }
 
-/* Card base nera */
 .hh-card {
   position: relative;
   overflow: hidden;
@@ -290,7 +296,6 @@ body {
   transition: transform 0.85s var(--ease-arch), clip-path 0.85s var(--ease-arch);
 }
 
-/* Link che rende cliccabile l'intera card */
 .hh-card__link {
   position: relative;
   display: block;
@@ -317,25 +322,24 @@ body {
   display: block;
 }
 
-/* Padding ridotto: testi vicini al bordo */
 .hh-card__content {
   position: relative;
   z-index: 3;
   height: 100%;
-  padding: 10px 12px;
+  padding: 12px 14px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  gap: 5px;
+  gap: 8px;
 }
 
 .hh-card__title {
   margin: 0;
   font-family: var(--font-utara);
   font-weight: 400;
-  font-size: var(--card-title-size);
-  line-height: 1.02;
+  font-size: var(--fs-display);
+  line-height: 1.04;
   color: var(--white);
 }
 
@@ -343,19 +347,20 @@ body {
   margin: 0;
   font-family: var(--font-helvetica);
   font-weight: 400;
-  font-size: var(--card-text-size);
-  line-height: 1.32;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 44ch;
+  font-size: var(--fs-copy);
+  line-height: var(--lh-body);
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 48ch;
+  hyphens: none;
+  -webkit-hyphens: none;
 }
 
-/* Card statica Hidden House: logo in alto + testo sotto */
 .hh-card--static {
   padding: 0;
 }
 
 .hh-card__link--static {
-  padding: 12px 14px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -371,7 +376,6 @@ body {
   object-position: left top;
 }
 
-/* DESKTOP: immagine sempre visibile, sfumatura direzionale + testo solo all'hover */
 @media (min-width: 961px) {
   .hh-card:not(.hh-card--static)::after {
     content: "";
@@ -383,7 +387,6 @@ body {
     transition: opacity 0.25s var(--ease-arch);
   }
 
-  /* Verticali: più scuro in alto verso il basso */
   .hh-card--v1x2-left::after,
   .hh-card--v1x2-right::after {
     background: linear-gradient(
@@ -394,7 +397,6 @@ body {
     );
   }
 
-  /* Orizzontale (Meet the House): più scuro a sinistra verso destra */
   .hh-card--h2x1-bottom::after {
     background: linear-gradient(
       to right,
@@ -419,7 +421,6 @@ body {
     visibility: visible;
   }
 
-  /* Hidden House: logo sempre visibile, testo solo all'hover */
   .hh-card--static .hh-card__text {
     opacity: 0;
     visibility: hidden;
@@ -432,7 +433,6 @@ body {
   }
 }
 
-/* Fase di loading direzionale */
 body.is-loading .hh-card__media,
 body.is-loading .hh-card__wordmark {
   opacity: 0;
@@ -462,7 +462,316 @@ body.is-loaded .hh-card__wordmark {
   transition: opacity 0.55s var(--ease-arch) 0.25s;
 }
 
-/* Responsive MOBILE (Off-canvas bento + feed verticale snap stile TikTok) */
+/* =========================================
+   PAGINA ARTICOLO RIUTILIZZABILE (2 col + Meet)
+   ========================================= */
+.hh-article-layout {
+  --col-w: calc((100vw - var(--sidebar-w) - var(--gap) * 3) / 3);
+  --row-h: calc(var(--col-w) * var(--v-scale));
+
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+@media (min-width: 961px) {
+  .hh-article__cover {
+    display: contents;
+  }
+}
+
+.hh-article__hero {
+  grid-column: 1 / -1;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.hh-article__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Griglia interna a 3 colonne (esclusa sidebar): colonne 1-2 per titolo, testi e immagini */
+.hh-article__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.hh-article__meta-bar {
+  grid-column: 1 / 3;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.hh-article__title {
+  margin: 0;
+  font-family: var(--font-utara);
+  font-weight: 500;
+  font-size: var(--fs-display);
+  line-height: 1.05;
+}
+
+.hh-article__subtitle {
+  margin: 4px 0 0;
+  font-family: var(--font-helvetica);
+  font-size: var(--fs-copy);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hh-article__location {
+  font-family: var(--font-helvetica);
+  font-size: var(--fs-ui);
+  white-space: nowrap;
+}
+
+.hh-article__prose {
+  grid-column: 1 / 3;
+  width: 100%;
+  padding: 8px 4px;
+  font-family: var(--font-helvetica);
+  font-size: var(--fs-copy);
+  line-height: var(--lh-body);
+  color: var(--black);
+}
+
+.hh-article__prose p,
+.hh-article__meet-text {
+  font-size: var(--fs-copy);
+  line-height: var(--lh-body);
+  text-align: justify;
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.hh-article__prose p {
+  margin: 0 0 14px;
+}
+
+.hh-article__prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Riga media: 2 verticali + Meet the house alla stessa altezza */
+.hh-article__media-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+.hh-article__gallery--2col {
+  grid-column: 1 / 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+/* Riquadro immagine con barre nere interne sopra/sotto */
+.hh-frame {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--black);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.hh-frame__media {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: calc(var(--row-h) * 2 + var(--gap));
+  overflow: hidden;
+}
+
+.hh-frame__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hh-frame__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-helvetica);
+  font-size: var(--fs-caption);
+  line-height: 1.25;
+}
+
+.hh-frame__bar--top {
+  top: 0;
+}
+
+.hh-frame__bar--bottom {
+  bottom: 0;
+}
+
+.hh-frame--wide {
+  grid-column: 1 / 3;
+  width: 100%;
+  height: auto;
+}
+
+.hh-frame--wide .hh-frame__media {
+  flex: none;
+  height: clamp(240px, 28vw, 390px);
+}
+
+/* Colonna 3: Meet the House */
+.hh-article__meet {
+  grid-column: 3 / 4;
+  background: var(--black);
+  color: var(--white);
+  height: 100%;
+  display: flex;
+}
+
+.hh-article__meet-link {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.hh-article__meet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 10px;
+  font-size: var(--fs-ui);
+}
+
+.hh-article__meet-title {
+  margin: 0;
+  font-family: var(--font-utara);
+  font-size: var(--fs-title-sm);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.hh-article__meet-text {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Animazione d'ingresso su articolo */
+body.is-loading .hh-reveal-box[data-reveal="horizontal"] {
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(-24px);
+  opacity: 0;
+}
+
+body.is-loading .hh-reveal-box[data-reveal="vertical"] {
+  clip-path: inset(100% 0 0 0);
+  transform: translateY(24px);
+  opacity: 0;
+}
+
+.hh-reveal-box {
+  transition:
+    clip-path 0.8s var(--ease-arch),
+    transform 0.8s var(--ease-arch),
+    opacity 0.6s var(--ease-arch);
+}
+
+body.is-loaded .hh-reveal-box {
+  clip-path: inset(0 0 0 0);
+  transform: translate(0, 0);
+  opacity: 1;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+
+
+.hh-article-layout {
+  --col-w: calc((100vw - var(--sidebar-w) - var(--gap) * 3) / 3);
+  --row-h: calc(var(--col-w) * var(--v-scale));
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+
+.hh-article__cover {
+  display: contents;
+}
+
+.hh-article__hero {
+  grid-column: 1 / -1;
+}
+
+.hh-article__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.hh-article__meta-bar,
+.hh-article__prose,
+.hh-article__gallery--2col,
+.hh-frame--wide {
+  grid-column: 1 / 3;
+  width: 100%;
+  max-width: none;
+}
+
+.hh-article__media-row {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: stretch;
+}
+
+.hh-article__meet {
+  grid-column: 3 / 4;
+}
+
+
+
+
+/* =========================================
+   RESPONSIVE MOBILE (<= 960px)
+   ========================================= */
 @media (max-width: 960px) {
   html,
   body {
@@ -488,7 +797,6 @@ body.is-loaded .hh-card__wordmark {
     height: var(--mobilebar-h);
     padding: 10px 14px;
     background: var(--white);
-    border-bottom: 0;
   }
 
   .hh-logo--sm {
@@ -511,11 +819,6 @@ body.is-loaded .hh-card__wordmark {
     cursor: pointer;
   }
 
-  .hh-burger__label {
-    font-family: var(--font-helvetica);
-    font-weight: 500;
-  }
-
   .hh-burger[aria-expanded="true"] .hh-plus {
     transform: rotate(45deg);
   }
@@ -531,7 +834,6 @@ body.is-loaded .hh-card__wordmark {
     display: block;
   }
 
-  /* Comparsa lineare in stile bento (clip-path + leggero translateX) */
   .hh-sidebar {
     position: fixed;
     top: 0;
@@ -563,18 +865,9 @@ body.is-loaded .hh-card__wordmark {
     margin-bottom: 4px;
   }
 
-  /* Disattiva del tutto il logo animato su mobile (topbar e off-canvas) */
   .hh-mobilebar .hh-logo__anim,
   .hh-sidebar .hh-logo__anim {
     display: none;
-  }
-
-  .hh-mobilebar .hh-logo:hover .hh-logo__static,
-  .hh-mobilebar .hh-logo:focus-visible .hh-logo__static,
-  .hh-sidebar .hh-logo:hover .hh-logo__static,
-  .hh-sidebar .hh-logo:focus-visible .hh-logo__static {
-    opacity: 1;
-    visibility: visible;
   }
 
   .hh-nav {
@@ -588,12 +881,11 @@ body.is-loaded .hh-card__wordmark {
 
   .hh-lang {
     margin-top: auto;
-    margin-left: 0;
     padding-top: 24px;
   }
 
-  /* Contenitore con scroll snap verticale */
-  .hh-main {
+  /* Homepage mobile: feed snap verticale */
+  .hh-main:not(.hh-article-layout) {
     flex: 1;
     min-height: 0;
     padding: var(--gap);
@@ -614,24 +906,11 @@ body.is-loaded .hh-card__wordmark {
     display: none;
   }
 
-  /* Ordine mobile: Hidden House -> Villa Bloc -> Meet the House -> Carpet Edition */
-  .hh-card--h2x1 {
-    order: 1;
-  }
+  .hh-card--h2x1 { order: 1; }
+  .hh-card--v1x2-left { order: 2; }
+  .hh-card--h2x1-bottom { order: 3; }
+  .hh-card--v1x2-right { order: 4; }
 
-  .hh-card--v1x2-left {
-    order: 2;
-  }
-
-  .hh-card--h2x1-bottom {
-    order: 3;
-  }
-
-  .hh-card--v1x2-right {
-    order: 4;
-  }
-
-  /* Tutte e 4 le card partecipano allo snap verticale */
   .hh-card--h2x1,
   .hh-card--v1x2-left,
   .hh-card--h2x1-bottom,
@@ -645,7 +924,6 @@ body.is-loaded .hh-card__wordmark {
     scroll-snap-stop: always;
   }
 
-  /* La card Hidden House resta visibile su mobile (logo + testo di spiegazione) */
   .hh-card--static .hh-card__link--static {
     height: 100%;
     justify-content: flex-start;
@@ -657,7 +935,6 @@ body.is-loaded .hh-card__wordmark {
     visibility: visible;
   }
 
-  /* Mobile: immagine sempre visibile + sfumatura scura dall'alto verso il basso */
   .hh-card:not(.hh-card--static) .hh-card__media {
     opacity: 1;
     visibility: visible;
@@ -686,13 +963,140 @@ body.is-loaded .hh-card__wordmark {
     padding-top: 14px;
   }
 
-  .hh-card__text {
-    font-size: clamp(1.05rem, 4vw, 1.35rem);
-    line-height: 1.4;
+  .hh-card__title {
+    font-size: var(--fs-display-mobile);
   }
 
-  .hh-card__title {
-    font-size: clamp(2.3rem, 9vw, 3.2rem);
+  .hh-card__text {
+    font-size: var(--fs-copy);
+  }
+
+  /* Articolo mobile: snap TikTok solo su hero, immagini e Meet the house; testi a scorrimento libero */
+  .hh-article-layout {
+    --col-w: calc(100vw - var(--gap) * 2);
+    --row-h: calc(var(--col-w) * var(--v-scale));
+    --mobile-card-h: calc(100dvh - var(--mobilebar-h) - var(--gap) * 2);
+
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-snap-type: y proximity;
+    scroll-padding-top: var(--gap);
+    -webkit-overflow-scrolling: touch;
+    padding: var(--gap);
+  }
+
+  .hh-article__cover {
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    flex: 0 0 var(--mobile-card-h);
+    height: var(--mobile-card-h);
+    min-height: var(--mobile-card-h);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .hh-article__hero {
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .hh-article__meta-bar {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .hh-article__title {
+    font-size: var(--fs-display-mobile);
+  }
+
+  .hh-article__body,
+  .hh-article__media-row {
+    display: contents;
+  }
+
+  .hh-article__prose--intro {
+    order: 2;
+    width: 100%;
+    font-size: var(--fs-copy);
+    scroll-snap-align: none;
+  }
+
+  .hh-article__gallery--2col {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    width: 100%;
+  }
+
+  .hh-article__prose--body {
+    order: 4;
+    width: 100%;
+    font-size: var(--fs-copy);
+    scroll-snap-align: none;
+  }
+
+  .hh-frame:not(.hh-frame--wide),
+  .hh-frame--wide {
+    flex: 0 0 var(--mobile-card-h);
+    width: 100%;
+    height: var(--mobile-card-h);
+    min-height: var(--mobile-card-h);
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .hh-frame:not(.hh-frame--wide) {
+    order: 3;
+  }
+
+  .hh-frame--wide {
+    order: 5;
+  }
+
+  .hh-frame__media,
+  .hh-frame--wide .hh-frame__media {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .hh-frame__bar {
+    font-size: var(--fs-caption-mobile);
+  }
+
+  .hh-article__meet {
+    order: 99;
+    flex: 0 0 var(--mobile-card-h);
+    height: var(--mobile-card-h);
+    min-height: var(--mobile-card-h);
+    width: 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .hh-article__meet-link {
+    justify-content: flex-start;
+  }
+
+  .hh-article__meet-title {
+    font-size: var(--fs-title-sm-mobile);
+  }
+
+  .hh-article__meet-text {
+    font-size: var(--fs-copy);
   }
 }
 
@@ -702,9 +1106,30 @@ body.is-loaded .hh-card__wordmark {
   .hh-card__content,
   .hh-logo__static,
   .hh-logo__anim,
-  .hh-sidebar {
+  .hh-sidebar,
+  .hh-reveal-box {
     transition: none !important;
     clip-path: none !important;
     transform: none !important;
   }
 }
+
+@media (min-width: 961px) {
+  .hh-article__body {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hh-article__meta-bar,
+  .hh-article__prose,
+  .hh-frame--wide,
+  .hh-article__gallery--2col {
+    grid-column: 1 / 3 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  .hh-article__meet {
+    grid-column: 3 / 4 !important;
+  }
+}
+
