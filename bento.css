@@ -105,16 +105,18 @@ body {
   pointer-events: none;
 }
 
-.hh-logo:hover .hh-logo__static,
-.hh-logo:focus-visible .hh-logo__static {
-  opacity: 0;
-  visibility: hidden;
-}
+@media (hover: hover) and (pointer: fine) {
+  .hh-logo:has(.hh-logo__anim):hover .hh-logo__static,
+  .hh-logo:has(.hh-logo__anim):focus-visible .hh-logo__static {
+    opacity: 0;
+    visibility: hidden;
+  }
 
-.hh-logo:hover .hh-logo__anim,
-.hh-logo:focus-visible .hh-logo__anim {
-  opacity: 1;
-  visibility: visible;
+  .hh-logo:has(.hh-logo__anim):hover .hh-logo__anim,
+  .hh-logo:has(.hh-logo__anim):focus-visible .hh-logo__anim {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 .hh-nav {
@@ -288,6 +290,16 @@ body {
   transition: transform 0.85s var(--ease-arch), clip-path 0.85s var(--ease-arch);
 }
 
+/* Link che rende cliccabile l'intera card */
+.hh-card__link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
 .hh-card__media {
   position: absolute;
   inset: 0;
@@ -295,7 +307,6 @@ body {
   overflow: hidden;
   opacity: 1;
   visibility: visible;
-  transition: none;
 }
 
 .hh-card__media img {
@@ -309,7 +320,7 @@ body {
 /* Padding ridotto: testi vicini al bordo */
 .hh-card__content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   height: 100%;
   padding: 10px 12px;
   display: flex;
@@ -317,10 +328,6 @@ body {
   justify-content: flex-start;
   align-items: flex-start;
   gap: 5px;
-  opacity: 0;
-  visibility: hidden;
-  transform: none;
-  transition: none;
 }
 
 .hh-card__title {
@@ -342,28 +349,18 @@ body {
   max-width: 44ch;
 }
 
-/* Hover istantaneo sui 3 riquadri con immagine: sparisce l'immagine, restano sfondo nero e testi */
-.hh-card:not(.hh-card--static):hover .hh-card__media,
-.hh-card:not(.hh-card--static):focus-within .hh-card__media {
-  opacity: 0;
-  visibility: hidden;
-  transition: none;
-}
-
-.hh-card:not(.hh-card--static):hover .hh-card__content,
-.hh-card:not(.hh-card--static):focus-within .hh-card__content {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: none;
-}
-
-/* 4° riquadro nero: nessun hover, logo esteso in alto a sinistra */
+/* Card statica Hidden House: logo in alto + testo sotto */
 .hh-card--static {
-  padding: 10px 12px;
+  padding: 0;
+}
+
+.hh-card__link--static {
+  padding: 12px 14px;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
   justify-content: flex-start;
+  gap: 12px;
 }
 
 .hh-card__wordmark {
@@ -372,6 +369,67 @@ body {
   height: auto;
   object-fit: contain;
   object-position: left top;
+}
+
+/* DESKTOP: immagine sempre visibile, sfumatura direzionale + testo solo all'hover */
+@media (min-width: 961px) {
+  .hh-card:not(.hh-card--static)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s var(--ease-arch);
+  }
+
+  /* Verticali: più scuro in alto verso il basso */
+  .hh-card--v1x2-left::after,
+  .hh-card--v1x2-right::after {
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.86) 0%,
+      rgba(0, 0, 0, 0.52) 48%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  /* Orizzontale (Meet the House): più scuro a sinistra verso destra */
+  .hh-card--h2x1-bottom::after {
+    background: linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.86) 0%,
+      rgba(0, 0, 0, 0.52) 48%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+
+  .hh-card:not(.hh-card--static) .hh-card__content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s var(--ease-arch), visibility 0.25s var(--ease-arch);
+  }
+
+  .hh-card:not(.hh-card--static):hover::after {
+    opacity: 1;
+  }
+
+  .hh-card:not(.hh-card--static):hover .hh-card__content {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Hidden House: logo sempre visibile, testo solo all'hover */
+  .hh-card--static .hh-card__text {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  .hh-card--static:hover .hh-card__text {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 /* Fase di loading direzionale */
@@ -430,7 +488,7 @@ body.is-loaded .hh-card__wordmark {
     height: var(--mobilebar-h);
     padding: 10px 14px;
     background: var(--white);
-    border-bottom: 0px;
+    border-bottom: 0;
   }
 
   .hh-logo--sm {
@@ -499,7 +557,24 @@ body.is-loaded .hh-card__wordmark {
   }
 
   .hh-sidebar .hh-logo {
-    display: none; /* già presente nella mobilebar */
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 4px;
+  }
+
+  /* Disattiva del tutto il logo animato su mobile (topbar e off-canvas) */
+  .hh-mobilebar .hh-logo__anim,
+  .hh-sidebar .hh-logo__anim {
+    display: none;
+  }
+
+  .hh-mobilebar .hh-logo:hover .hh-logo__static,
+  .hh-mobilebar .hh-logo:focus-visible .hh-logo__static,
+  .hh-sidebar .hh-logo:hover .hh-logo__static,
+  .hh-sidebar .hh-logo:focus-visible .hh-logo__static {
+    opacity: 1;
+    visibility: visible;
   }
 
   .hh-nav {
@@ -535,10 +610,33 @@ body.is-loaded .hh-card__wordmark {
     gap: var(--gap);
   }
 
-  /* Ogni card = 1 schermata intera sotto la barra menu, con margine */
-  .hh-card--h2x1,
-  .hh-card--v1x2-right,
+  .hh-hole {
+    display: none;
+  }
+
+  /* Ordine mobile: Hidden House -> Villa Bloc -> Meet the House -> Carpet Edition */
+  .hh-card--h2x1 {
+    order: 1;
+  }
+
   .hh-card--v1x2-left {
+    order: 2;
+  }
+
+  .hh-card--h2x1-bottom {
+    order: 3;
+  }
+
+  .hh-card--v1x2-right {
+    order: 4;
+  }
+
+  /* Tutte e 4 le card partecipano allo snap verticale */
+  .hh-card--h2x1,
+  .hh-card--v1x2-left,
+  .hh-card--h2x1-bottom,
+  .hh-card--v1x2-right {
+    display: block;
     flex: 0 0 calc(100dvh - var(--mobilebar-h) - var(--gap) * 2);
     height: calc(100dvh - var(--mobilebar-h) - var(--gap) * 2);
     min-height: calc(100dvh - var(--mobilebar-h) - var(--gap) * 2);
@@ -547,10 +645,16 @@ body.is-loaded .hh-card__wordmark {
     scroll-snap-stop: always;
   }
 
-  /* Nasconde il buco centrale e il 4° riquadro con logo esteso su mobile */
-  .hh-hole,
-  .hh-card--static {
-    display: none;
+  /* La card Hidden House resta visibile su mobile (logo + testo di spiegazione) */
+  .hh-card--static .hh-card__link--static {
+    height: 100%;
+    justify-content: flex-start;
+    padding: 18px 16px;
+  }
+
+  .hh-card--static .hh-card__text {
+    opacity: 1;
+    visibility: visible;
   }
 
   /* Mobile: immagine sempre visibile + sfumatura scura dall'alto verso il basso */
@@ -563,7 +667,7 @@ body.is-loaded .hh-card__wordmark {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
     background: linear-gradient(
       to bottom,
@@ -574,7 +678,7 @@ body.is-loaded .hh-card__wordmark {
   }
 
   .hh-card:not(.hh-card--static) .hh-card__content {
-    z-index: 2;
+    z-index: 3;
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -582,10 +686,13 @@ body.is-loaded .hh-card__wordmark {
     padding-top: 14px;
   }
 
-  .hh-card:not(.hh-card--static):hover .hh-card__media,
-  .hh-card:not(.hh-card--static):focus-within .hh-card__media {
-    opacity: 1;
-    visibility: visible;
+  .hh-card__text {
+    font-size: clamp(1.05rem, 4vw, 1.35rem);
+    line-height: 1.4;
+  }
+
+  .hh-card__title {
+    font-size: clamp(2.3rem, 9vw, 3.2rem);
   }
 }
 

@@ -20,7 +20,6 @@
     <header class="hh-mobilebar" aria-label="Barra mobile">
       <a class="hh-logo hh-logo--sm" href="#top" aria-label="Hidden House">
         <img class="hh-logo__static" src="img/loghi/logo.svg" alt="Hidden House" />
-        <img class="hh-logo__anim" src="img/loghi/logo-anim.webp" alt="" aria-hidden="true" />
       </a>
       <button
         class="hh-burger"
@@ -93,81 +92,112 @@
     <!-- HERO BENTO: griglia a 3 colonne con moduli 2x1 e 1x2 -->
     <main id="top" class="hh-main">
       <section class="hh-hero" aria-label="In evidenza">
-        <!-- 1. Riga 1: 2x1 orizzontale (col 1-2 / row 1) -->
+        <!-- 1. Riga 1: 2x1 orizzontale (col 1-2 / row 1) — Hidden House statico con logo esteso + testo -->
         <article
-          class="hh-card hh-card--h2x1"
+          class="hh-card hh-card--h2x1 hh-card--static"
           data-reveal="horizontal"
           style="--reveal-delay: 0.05s;"
         >
-          <div class="hh-card__media">
+          <a class="hh-card__link hh-card__link--static" href="hidden-house.html" aria-label="Scopri Hidden House">
             <img
-              src="https://picsum.photos/seed/hh-meet/1200/600"
-              alt="Visita guidata e incontro in residenza — Meet the House"
+              class="hh-card__wordmark"
+              src="img/loghi/logoesteso.svg"
+              alt="Hidden House"
             />
-          </div>
-          <div class="hh-card__content">
-            <h2 class="hh-card__title">Meet the House</h2>
             <p class="hh-card__text">
-              Appuntamenti in villa su iscrizione con architetti, designer e storici
-              per abitare le architetture nascoste.
+              Un progetto di ricerca e racconto dedicato alle architetture residenziali moderne e contemporanee, con particolare attenzione alle ville private. Un archivio editoriale che raccoglie storie, itinerari tematici e analisi per restituire uno sguardo autentico sulla cultura dell'abitare.
             </p>
-          </div>
+          </a>
         </article>
 
-        <!-- 2. Colonna 3, righe 1-2: 1x2 verticale -->
+        <!-- 2. Colonna 3, righe 1-2: 1x2 verticale — Carpet Edition -->
         <article
           class="hh-card hh-card--v1x2-right"
           data-reveal="vertical"
           style="--reveal-delay: 0.15s;"
         >
-          <div class="hh-card__media">
-            <img
-              src="https://picsum.photos/seed/hh-carpet/600/1200"
-              alt="Interno con tappeto e arredi d'epoca — Carpet Edition"
-            />
-          </div>
-          <div class="hh-card__content">
-            <h2 class="hh-card__title">Carpet Edition</h2>
-            <p class="hh-card__text">
-              Artigianalità, design e cultura del progetto per creare uno spazio nello spazio.
-            </p>
-          </div>
+          <a
+            class="hh-card__link"
+            href="https://carpetedition.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visita il sito di Carpet Edition"
+          >
+            <div class="hh-card__media">
+              <img
+                src="img/carpetedition/carpetedition.jpg"
+                alt="Interno con tappeto e arredi d'epoca — Carpet Edition"
+              />
+            </div>
+            <div class="hh-card__content">
+              <img
+                class="hh-card__wordmark"
+                src="img/loghi/carpetedition-bianco.png"
+                alt="carpetedition"
+              />
+              <p class="hh-card__text">
+                Radicati nella cultura del progetto,
+                uniamo artigianalità e ricerca con uno sguardo attento al design contemporaneo.
+                L'architettura è il contesto in cui lavoriamo e da cui partiamo per osservare,
+                riscoprire e approfondire la cultura dell'abitare in tutte le sue possibilità.
+              </p>
+            </div>
+          </a>
         </article>
 
-        <!-- 3. Colonna 1, righe 2-3: 1x2 verticale -->
+        <!-- 3. Colonna 1, righe 2-3: 1x2 verticale — Villa Bloc -->
         <article
           class="hh-card hh-card--v1x2-left"
           data-reveal="vertical"
           style="--reveal-delay: 0.24s;"
         >
-          <div class="hh-card__media">
-            <img
-              src="https://picsum.photos/seed/hh-villa/600/1200"
-              alt="Dettaglio architettonico con tappeto Roquebrune — Villa Bloc"
-            />
-          </div>
-          <div class="hh-card__content">
-            <h2 class="hh-card__title">Villa Bloc</h2>
-            <p class="hh-card__text">
-              Vittoriano Viganò per André Bloc a San Felice del Benaco (1958).
-            </p>
-          </div>
+          <a class="hh-card__link" href="villa-bloc.html" aria-label="Approfondisci Villa Bloc">
+            <div class="hh-card__media">
+              <img
+                src="img/villabloc/villa-bloc-CE.jpg"
+                alt="Dettaglio architettonico con tappeto Roquebrune — Villa Bloc"
+              />
+            </div>
+            <div class="hh-card__content">
+              <h2 class="hh-card__title">Villa Bloc</h2>
+              <p class="hh-card__text">
+                Una delle testimonianze più radicali del dialogo tra architettura e
+                paesaggio: due piastre trapezoidali in cemento armato,
+                vetrate continue e la scala sospesa verso l'acqua trasformano
+                un gesto essenziale in una soglia aperta, dove il tempo e
+                la vegetazione ridefiniscono il confine tra interno e natura.
+              </p>
+            </div>
+          </a>
         </article>
 
         <!-- Buco centrale: col 2 / row 2 -->
         <div class="hh-hole" aria-hidden="true"></div>
 
-        <!-- 4. Riga 3: 2x1 orizzontale (col 2-3 / row 3) — statico, logo esteso in alto a sinistra -->
+        <!-- 4. Riga 3: 2x1 orizzontale (col 2-3 / row 3) — Meet the House -->
         <article
-          class="hh-card hh-card--h2x1-bottom hh-card--static"
+          class="hh-card hh-card--h2x1-bottom"
           data-reveal="horizontal"
           style="--reveal-delay: 0.34s;"
         >
-          <img
-            class="hh-card__wordmark"
-            src="img/loghi/logoesteso.svg"
-            alt="Hidden House"
-          />
+          <a class="hh-card__link" href="meet-the-house.html" aria-label="Scopri Meet the House">
+            <div class="hh-card__media">
+              <img
+                src="img/meetthehouse/meetthehouse-2.jpg"
+                alt="Visita guidata e incontro in residenza — Meet the House"
+              />
+            </div>
+            <div class="hh-card__content">
+              <h2 class="hh-card__title">Meet the House</h2>
+              <p class="hh-card__text">
+                Un programma di appuntamenti per abitare per qualche ora le architetture nascoste.
+                Ogni incontro nasce dalla lettura della casa e riunisce architetti, designer, storici dell'arte e
+                del paesaggio in un percorso fatto di stazioni narrative e talk,
+                prima di lasciare spazio a un tempo libero per osservare i dettagli,
+                dialogare e vivere davvero gli spazi.
+              </p>
+            </div>
+          </a>
         </article>
       </section>
     </main>
